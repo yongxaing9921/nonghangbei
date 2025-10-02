@@ -11,6 +11,11 @@ def get_embedding_qwen(texts, model_name="qwen-vl"):
     # 输入: texts = ["xxx", "yyy"]
     # 输出: list of list, 每个是向量
     return [[0.1, 0.2, ...], ...]
+def get_embedding_Moka(text,model_name = "moka-ai/m3e-base"):
+    model = SentenceTransformer(model_name)
+    embeddings = model.encode(text,convert_to_numpy=True, normalize_embeddings=True)
+    return embeddings
+
 def get_embedding_bge(text,model_name="BAAI/bge-large-zh-v1.5"):
     JSON_FILE_PATH = 'insurance_rates_4.json'
     OUTPUT_VECTOR_FILE = 'product_embeddings.npy'
@@ -134,4 +139,4 @@ def build_faiss_index(json_folder, model_name, db_path="docs.db", embedding_path
     return index, conn
 
 
-index, conn = build_faiss_index("../RAG/data", model_name="BAAI/bge-large-zh-v1.5")
+# index, conn = build_faiss_index("../RAG/data", model_name="BAAI/bge-large-zh-v1.5")
