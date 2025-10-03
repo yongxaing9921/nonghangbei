@@ -41,7 +41,7 @@ def embed_texts(model_name, texts):
         embeddings = get_embedding_qwen(texts, model_name=model_name)
     else:
         embeddings = get_embedding_bge(texts,model_name=model_name)
-    return embeddings
+    return embeddings.astype(np.float32)
 
 
 def extract_text_from_json(data, texts=None):
@@ -131,6 +131,7 @@ def build_faiss_index(json_folder, model_name, db_path="docs.db", embedding_path
     conn.commit()
 
     # 5. 构建 FAISS 索引
+    faiss.normalize_L2(embeddings)
     d = embeddings.shape[1]
     index = faiss.IndexFlatL2(d)
     index.add(embeddings)

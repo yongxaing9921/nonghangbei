@@ -3,7 +3,7 @@ import numpy as np
 import sqlite3
 import argparse
 from embedding import embed_texts, build_faiss_index
-
+import faiss
 # ---------- 参数 ----------
 TOP_K = 5               # 默认召回条数
 JSON_DIR = "../RAG/data"      # json 文件夹
@@ -34,6 +34,7 @@ def search_query(query, index, k=TOP_K):
     # 1. 向量化
     q_emb = embed_texts(MODEL_NAME, [query])
     q_emb = np.asarray(q_emb).astype("float32")
+    faiss.normalize_L2(q_emb)
     # 2. 检索
     D, I = index.search(q_emb, k)  # D:距离  I:下标
     # 3. 映射到原文本
