@@ -7,9 +7,6 @@ import faiss
 from openpyxl.styles.builtins import output
 
 
-#
-
-
 ################################
 # 1. 读取 PDF 目录，按页转 JSON
 ################################
